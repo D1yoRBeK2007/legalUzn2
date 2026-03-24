@@ -253,16 +253,5 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
-import threading
-import http.server
-import socketserver
 
-def run_health_check():
-    # Koyeb kutayotgan portni ochib qo'yamiz
-    PORT = int(os.getenv("PORT", 8080))
-    handler = http.server.SimpleHTTPRequestHandler
-    with socketserver.TCPServer(("", PORT), handler) as httpd:
-        httpd.serve_forever()
 
-# Botni ishga tushirishdan oldin bu funksiyani alohida thread'da yuriting
-threading.Thread(target=run_health_check, daemon=True).start()
